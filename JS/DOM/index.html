@@ -6,9 +6,48 @@
     <title>DOM learning</title>
 </head>
 <body>
-    <h1>Hello Zuzuu</h1>
-    <p>I am learning DOM</p>
+    <h1 id="heading">Hello Zuzuu</h1>
+    <p class="info">I am learning DOM</p>
+    <p>I love coding.</p>
+    <p>I love drawing.</p>
+    <p>I love learning.</p>
+    <div id="main">
+        <p>Apple</p>
+        <p>Mango</p>
+    </div>
+
+    <p>Banana</p>
+    <p>Orange</p>
+    <form id="frm1">
+        <input type="text" value="Ume">
+        <input type="text" value="Salma">
+    </form>
 
     <script src="script.js"></script>
 </body>
 </html>
+<script>
+    const element = document.getElementById("heading");
+    element.innerHTML = "Welcome to my website."
+
+    const parragraph = document.getElementsByTagName("p");
+    parragraph[0].innerHTML = "I hate study"
+
+    const div = document.getElementById("main");
+    const y = div.getElementsByTagName("p")
+    y[0].innerHTML = "abcd"
+
+    // const classElement = document.getElementsByClassName("info")
+    // classElement[0].innerHTML = "This is my classs..."
+
+    const queryElement = document.querySelector(".info");
+    queryElement.innerHTML = "This is queryy practice."
+
+    const queryAll = document.querySelectorAll("p");
+    queryAll[0].innerHTML = "This is query all"
+    queryAll[1].innerHTML = "This is query all"
+    queryAll[2].innerHTML = "This is query all"
+
+    const formOne = document.forms["frm1"]
+    formOne.element[0] = "this is form"
+</script>

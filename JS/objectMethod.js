@@ -79,6 +79,6 @@
 // console.log(Object.hasOwn(student, "city"));
 
 // Object.is()
-console.log(Object.is(10, 10));
-console.log(Object.is(10, 20));
-console.log(Object.is("Hello", "Hello"));
+// console.log(Object.is(10, 10));
+// console.log(Object.is(10, 20));
+// console.log(Object.is("Hello", "Hello"));
