@@ -106,26 +106,44 @@
 
 
 
-//async-await
-function api() {
-    return new Promise((resolve, reject) => {
-        setTimeout(() => {
-            console.log("Weather data");
-            resolve(200);
-        }, 4000);
-    })
+// //async-await
+// function api() {
+//     return new Promise((resolve, reject) => {
+//         setTimeout(() => {
+//             console.log("Weather data");
+//             resolve(200);
+//         }, 4000);
+//     })
+// }
+
+// async function getWeatherData() {
+//     await api(); //1st
+//     await api(); //2nd
+// }
+
+// //IIFE
+// (async function () {
+//     await api(); //1st
+//     await api(); //2nd
+// })();
+
+
+//fetch api
+const URL = "https://cat-fact.herokuapp.com/facts";
+const factPara = document.querySelector("#fact");
+const btn = document.querySelector("#btn");
+
+const getFacts = async () => {
+    try {
+        console.log("getting data ...")
+        let response = await fetch(URL);
+        console.log(response);
+        let data = await response.json();
+        console.log(data);
+        factPara.innerText = data[0].text;
+    }catch {error} {
+        console.log("Error", error);
+    }
 }
 
-async function getWeatherData() {
-    await api(); //1st
-    await api(); //2nd
-}
-
-//IIFE
-(async function () {
-    await api(); //1st
-    await api(); //2nd
-})();
-
-
-
+btn.addEventListener("click",getFacts);
